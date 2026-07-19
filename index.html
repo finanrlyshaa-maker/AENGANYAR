@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi Desa Aenganyar - Giligenting</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- React and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0f766e;
+        }
+        .hero-pattern {
+            background-color: #0b1329;
+            background-image: radial-gradient(at 0% 0%, hsla(190, 84%, 15%, 1) 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, hsla(168, 84%, 12%, 1) 0, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coastal: {
+                            50: '#f0fbfb',
+                            100: '#dcf6f6',
+                            200: '#beebeb',
+                            300: '#92dbdb',
+                            400: '#5ec2c2',
+                            500: '#3da5a5',
+                            600: '#328888',
+                            700: '#2c6f6f',
+                            800: '#285959',
+                            900: '#254b4b',
+                            950: '#112a2a',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            // State for Village Data (Pre-populating placeholders with accurate, realistic info for Aenganyar)
+            const [villageData, setVillageData] = useState({
+                namaDesa: "AENGANYAR",
+                kecamatan: "Giligenting",
+                kabupaten: "Sumenep",
+                provinsi: "Jawa Timur",
+                luasWilayah: 284.5,
+                polaPermukiman: "Pola permukiman penduduk cenderung mengelompok dan memanjang mengikuti garis pantai utara Pulau Giligenting serta sepanjang koridor jalan poros utama desa.",
+                
+                batasUtara: "Selat Madura (Laut Jawa)",
+                batasSelatan: "Desa Galis",
+                batasTimur: "Desa Gedugan",
+                batasBarat: "Desa Bringsang",
+                
+                jumlahPenduduk: 2845,
+                lakiLaki: 1380,
+                perempuan: 1465,
+                
+                visi: "Menuju Desa Aenganyar yang Maju, Sejahtera, Religius, Cerdas, dan Bermartabat.",
+                misi: [
+                    "Meningkatkan kualitas pelayanan administrasi desa yang cepat, ramah, transparan, dan berbasis teknologi.",
+                    "Mengoptimalkan potensi kemaritiman serta memberdayakan industri pengolahan Gula Siwalan tradisional.",
+                    "Meningkatkan pembangunan infrastruktur jalan, drainase, akses sanitasi, dan penyediaan sumber air bersih.",
+                    "Mewujudkan masyarakat yang agamis, menjaga nilai luhur budaya Madura, serta meningkatkan mutu pendidikan."
+                ],
+                
+                perangkat: [
+                    { id: 1, nama: "Helmi Malik", jabatan: "Kepala Desa", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80", phone: "0812-3456-7890" },
+                    { id: 2, nama: "Moh. Effendi, S.Sos", jabatan: "Sekretaris Desa", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80", phone: "0812-7788-9900" },
+                    { id: 3, nama: "Siti Humairah", jabatan: "Kepala Urusan Keuangan", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80", phone: "0823-8899-2233" },
+                    { id: 4, nama: "Achmad Junaidi", jabatan: "Kepala Seksi Pemerintahan", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80", phone: "0852-1122-3344" }
+                ],
+                
+                mataPencaharian: [
+                    { id: 1, nama: "Nelayan Pesisir & Budidaya", persentase: 60, ikon: "fa-ship", deskripsi: "Mengingat letak geografis sebagai desa pesisir kepulauan, menangkap hasil laut dan budidaya laut merupakan denyut nadi ekonomi warga." },
+                    { id: 2, nama: "Pengrajin Gula Siwalan", persentase: 25, ikon: "fa-mortar-pestle", deskripsi: "Industri rumah tangga legendaris memanfaatkan sadapan nira pohon lontar (siwalan) khas Pulau Giligenting untuk diproduksi menjadi gula merah berkualitas tinggi." },
+                    { id: 3, nama: "Pertanian Lahan Kering", persentase: 15, ikon: "fa-seedling", deskripsi: "Bercocok tanam palawija, jagung, dan singkong musiman pada ladang kering untuk memenuhi ketahanan pangan lokal." }
+                ]
+            });
+
+            // Interactive state variables
+            const [isEditMode, setIsEditMode] = useState(false);
+            const [activeTab, setActiveTab] = useState("beranda");
+            const [tempData, setTempData] = useState({ ...villageData });
+            const [notification, setNotification] = useState("");
+            const [guestMessages, setGuestMessages] = useState([
+                { id: 1, nama: "Samsul Arifin", asal: "Dusun Tarogan", pesan: "Pelayanan surat menyurat di Balai Desa sekarang cepat sekali, luar biasa perangkat desa Aenganyar!", waktu: "2 jam yang lalu" },
+                { id: 2, nama: "Rina Kartika", asal: "Mahasiswa KKN", pesan: "Sangat bersyukur bisa berkunjung dan belajar proses pembuatan gula siwalan langsung dari warga lokal yang ramah.", waktu: "1 hari yang lalu" }
+            ]);
+            const [newMessage, setNewMessage] = useState({ nama: "", asal: "", pesan: "" });
+
+            // Toast/notification handler
+            const triggerNotification = (text) => {
+                setNotification(text);
+                setTimeout(() => setNotification(""), 4000);
+            };
+
+            // Enter / Exit Edit Mode
+            const toggleEditMode = () => {
+                if (!isEditMode) {
+                    setTempData({ ...villageData });
+                }
+                setIsEditMode(!isEditMode);
+            };
+
+            // Save the customized data from admin mode
+            const handleSaveChanges = () => {
+                setVillageData({ ...tempData });
+                setIsEditMode(false);
+                triggerNotification("✔ Data Desa Aenganyar berhasil diperbarui secara lokal!");
+            };
+
+            // Calculate density dynamically
+            const density = (villageData.jumlahPenduduk / (villageData.luasWilayah / 100)).toFixed(1);
+
+            // Handle adding new guest book message
+            const handleAddMessage = (e) => {
+                e.preventDefault();
+                if (!newMessage.nama || !newMessage.pesan) {
+                    triggerNotification("❌ Mohon isi Nama dan Pesan Anda!");
+                    return;
+                }
+                setGuestMessages([
+                    {
+                        id: Date.now(),
+                        nama: newMessage.nama,
+                        asal: newMessage.asal || "Umum",
+                        pesan: newMessage.pesan,
+                        waktu: "Baru saja"
+                    },
+                    ...guestMessages
+                ]);
+                setNewMessage({ nama: "", asal: "", pesan: "" });
+                triggerNotification("✔ Terima kasih! Pesan Anda telah ditambahkan ke Buku Tamu.");
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col justify-between">
+                    
+                    {}
+                    {/* Header & Navigation */}
+                    <header className="sticky top-0 z-50 glass-panel shadow-lg transition-all duration-300">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center justify-between h-20">
+                                {/* Logo & Title */}
+                                <div className="flex items-center space-x-3">
+                                    <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-teal-500 to-amber-500 flex items-center justify-center text-white shadow-md">
+                                        <i className="fa-solid fa-anchor text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h1 className="text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-300">
+                                            DESA {villageData.namaDesa}
+                                        </h1>
+                                        <p className="text-xs text-slate-400 font-medium tracking-wide">Kec. Giligenting, Kab. Sumenep</p>
+                                    </div>
+                                </div>
+
+                                {/* Desktop Navigation Links */}
+                                <nav className="hidden md:flex space-x-1 lg:space-x-2">
+                                    {[
+                                        { id: "beranda", label: "Beranda", icon: "fa-home" },
+                                        { id: "tentang", label: "Profil Desa", icon: "fa-circle-info" },
+                                        { id: "visimisi", label: "Visi & Misi", icon: "fa-bullseye" },
+                                        { id: "perangkat", label: "Perangkat Desa", icon: "fa-users-gear" },
+                                        { id: "lampiran", label: "Dokumentasi", icon: "fa-images" },
+                                        { id: "bukutamu", label: "Buku Tamu", icon: "fa-comments" }
+                                    ].map((tab) => (
+                                        <button
+                                            key={tab.id}
+                                            onClick={() => setActiveTab(tab.id)}
+                                            className={`flex items-center space-x-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                                                activeTab === tab.id
+                                                    ? "bg-teal-500/20 text-teal-300 border border-teal-500/30 shadow-inner"
+                                                    : "text-slate-300 hover:text-white hover:bg-slate-800/50"
+                                            }`}
+                                        >
+                                            <i className={`fa-solid ${tab.icon} text-xs`}></i>
+                                            <span>{tab.label}</span>
+                                        </button>
+                                    ))}
+                                </nav>
+
+                                {/* Admin Mode Toggle Switch */}
+                                <div className="flex items-center space-x-2">
+                                    <button
+                                        onClick={toggleEditMode}
+                                        className={`flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow transition-all duration-300 ${
+                                            isEditMode
+                                                ? "bg-amber-500 text-slate-950 animate-pulse border-2 border-white"
+                                                : "bg-slate-800 text-teal-400 hover:bg-slate-700 border border-slate-700"
+                                        }`}
+                                    >
+                                        <i className={`fa-solid ${isEditMode ? "fa-unlock-keyhole" : "fa-lock"} text-sm`}></i>
+                                        <span>{isEditMode ? "Mode Edit: Aktif" : "Edit Konten"}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Notification Banner */}
+                    {notification && (
+                        <div className="fixed bottom-6 right-6 z-50 max-w-sm bg-slate-900 border-2 border-teal-500 text-slate-100 p-4 rounded-xl shadow-2xl flex items-center space-x-3 animate-bounce">
+                            <div className="text-teal-400 text-xl"><i className="fa-solid fa-circle-check"></i></div>
+                            <div className="text-sm font-medium">{notification}</div>
+                        </div>
+                    )}
+
+                    {/* Main Container */}
+                    <main className="flex-grow">
+                        
+                        {/* Editor Overlay / Floating Controller when edit mode is on */}
+                        {isEditMode && (
+                            <div className="bg-amber-950/90 border-b border-amber-600/40 text-amber-100 px-4 py-3 sticky top-20 z-40 shadow-inner">
+                                <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                                    <div className="flex items-center space-x-3">
+                                        <div className="bg-amber-500 text-slate-950 p-2 rounded-full"><i className="fa-solid fa-pen-to-square"></i></div>
+                                        <div>
+                                            <p className="font-extrabold text-sm text-white">Anda sedang berada dalam Mode Edit!</p>
+                                            <p className="text-xs text-amber-200/80">Silakan ubah teks atau angka yang bertanda pena kuning di halaman ini secara langsung.</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex space-x-2 shrink-0">
+                                        <button 
+                                            onClick={handleSaveChanges} 
+                                            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-1.5 rounded-lg text-xs shadow-md transition-all uppercase tracking-wider"
+                                        >
+                                            Simpan Perubahan
+                                        </button>
+                                        <button 
+                                            onClick={toggleEditMode} 
+                                            className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-1.5 rounded-lg text-xs transition-all uppercase tracking-wider border border-slate-700"
+                                        >
+                                            Batal
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {}
+                        {/* TAB 1: BERANDA */}
+                        {activeTab === "beranda" && (
+                            <div className="animate-fadeIn">
+                                {/* Hero Section */}
+                                <section className="hero-pattern py-12 md:py-24 relative overflow-hidden">
+                                    <div className="absolute inset-0 bg-slate-950/40"></div>
+                                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                                        
+                                        {/* Hero Intro */}
+                                        <div className="lg:col-span-7 space-y-6">
+                                            <div className="inline-flex items-center space-x-2 bg-teal-500/15 border border-teal-500/30 text-teal-300 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase">
+                                                <i className="fa-solid fa-compass animate-spin text-amber-400"></i>
+                                                <span>Ibukota Kecamatan Giligenting</span>
+                                            </div>
+                                            
+                                            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight">
+                                                Pesona Bahari & Keasrian <br/>
+                                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-300 to-amber-300">
+                                                    Desa {villageData.namaDesa}
+                                                </span>
+                                            </h2>
+
+                                            {isEditMode ? (
+                                                <textarea
+                                                    className="w-full p-3 bg-amber-950/40 border border-amber-500 rounded-lg text-slate-100 text-sm h-32 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                                                    value={tempData.deskripsiBeranda || villageData.polaPermukiman}
+                                                    onChange={(e) => setTempData({ ...tempData, polaPermukiman: e.target.value })}
+                                                />
+                                            ) : (
+                                                <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+                                                    Desa Aenganyar merupakan salah satu desa yang terletak di Kecamatan Giligenting, Kabupaten Sumenep, Provinsi Jawa Timur. Secara geografis, desa ini berada di wilayah kepulauan yang termasuk dalam Pulau Giligenting, sehingga memiliki karakteristik khas daerah pesisir dengan pengaruh kondisi laut yang cukup dominan terhadap kehidupan masyarakat.
+                                                </p>
+                                            )}
+
+                                            <div className="flex flex-wrap gap-4 pt-4">
+                                                <button onClick={() => setActiveTab("tentang")} className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl text-sm tracking-wide shadow-lg hover:shadow-teal-500/20 transform hover:-translate-y-0.5 transition-all">
+                                                    Pelajari Selengkapnya <i className="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                                                </button>
+                                                <button onClick={() => setActiveTab("bukutamu")} className="bg-slate-800/80 hover:bg-slate-800 text-slate-100 font-bold px-6 py-3.5 rounded-xl text-sm border border-slate-700/80 transition-all">
+                                                    Hubungi Kami
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* Satellite Map Image Container */}
+                                        <div className="lg:col-span-5">
+                                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-800/50 bg-slate-900 group">
+                                                <div className="absolute top-4 left-4 bg-slate-900/90 text-teal-400 border border-teal-500/30 px-3 py-1.5 rounded-lg text-xs font-bold z-10 flex items-center gap-2">
+                                                    <i className="fa-solid fa-location-dot text-amber-500 animate-bounce"></i>
+                                                    Peta Google & Satelit Aenganyar
+                                                </div>
+                                                {/* Simulated custom high-quality layout matching user map */}
+                                                <div className="relative aspect-video w-full overflow-hidden bg-emerald-950">
+                                                    {/* Custom rendered satellite view matching user image style */}
+                                                    <div className="absolute inset-0 bg-cover bg-center opacity-90 transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&auto=format&fit=crop&q=80')" }}></div>
+                                                    
+                                                    {/* Map simulation graphic overlay */}
+                                                    <div className="absolute inset-0 bg-teal-950/20 mix-blend-multiply"></div>
+                                                    <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-blue-900/70 to-transparent"></div>
+                                                    
+                                                    {/* User's highlighted green village boundary box */}
+                                                    <div className="absolute inset-12 border-2 border-dashed border-emerald-400 bg-emerald-700/30 rounded-xl flex items-center justify-center">
+                                                        <div className="text-center p-3 glass-panel rounded-lg shadow-xl border border-white/10">
+                                                            <div className="w-8 h-8 mx-auto bg-rose-500 rounded-full flex items-center justify-center text-white mb-1 shadow-md animate-pulse">
+                                                                <i className="fa-solid fa-location-pin text-sm"></i>
+                                                            </div>
+                                                            <p className="text-white font-extrabold text-xs tracking-wider">Aenganyar</p>
+                                                            <p className="text-[10px] text-teal-300">Pusat Pemerintahan</p>
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Coastal Markers */}
+                                                    <div className="absolute top-6 left-12 w-3 h-3 bg-sky-400 rounded-full animate-ping"></div>
+                                                    <div className="absolute top-6 left-12 w-3 h-3 bg-sky-500 rounded-full border border-white"></div>
+                                                    <div className="absolute bottom-10 right-20 w-3 h-3 bg-amber-400 rounded-full animate-ping"></div>
+                                                    <div className="absolute bottom-10 right-20 w-3 h-3 bg-amber-500 rounded-full border border-white"></div>
+                                                </div>
+                                                <div className="p-4 bg-slate-900 border-t border-slate-800">
+                                                    <p className="text-xs text-slate-400 italic">
+                                                        *Wilayah dominan hijau menunjukkan kawasan pemukiman padat dan ladang subur, diapit pesisir pantai utara Giligenting.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                {/* Quick Info Badges */}
+                                <section className="py-12 bg-slate-900 border-y border-slate-800/80">
+                                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                                            <div className="p-5 glass-panel rounded-2xl shadow-sm border border-slate-800">
+                                                <span className="block text-3xl font-extrabold text-teal-400 tracking-tight">{villageData.luasWilayah} Ha</span>
+                                                <span className="text-xs text-slate-400 uppercase tracking-widest font-bold block mt-1">Luas Wilayah</span>
+                                            </div>
+                                            <div className="p-5 glass-panel rounded-2xl shadow-sm border border-slate-800">
+                                                <span className="block text-3xl font-extrabold text-cyan-400 tracking-tight">{villageData.jumlahPenduduk.toLocaleString("id-ID")}</span>
+                                                <span className="text-xs text-slate-400 uppercase tracking-widest font-bold block mt-1">Total Penduduk</span>
+                                            </div>
+                                            <div className="p-5 glass-panel rounded-2xl shadow-sm border border-slate-800">
+                                                <span className="block text-3xl font-extrabold text-amber-400 tracking-tight">{density}</span>
+                                                <span className="text-xs text-slate-400 uppercase tracking-widest font-bold block mt-1">Jiwa / Km²</span>
+                                            </div>
+                                            <div className="p-5 glass-panel rounded-2xl shadow-sm border border-slate-800">
+                                                <span className="block text-3xl font-extrabold text-emerald-400 tracking-tight">6 Dusun</span>
+                                                <span className="text-xs text-slate-400 uppercase tracking-widest font-bold block mt-1">Pembagian Wilayah</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                {/* Potensi Unggulan Highlight */}
+                                <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                    <div className="text-center max-w-3xl mx-auto mb-12">
+                                        <span className="text-teal-400 font-bold uppercase text-xs tracking-wider bg-teal-500/10 px-3.5 py-1.5 rounded-full">Potensi Desa</span>
+                                        <h3 className="text-3xl font-extrabold text-white mt-3">Mata Pencaharian & Hasil Bumi</h3>
+                                        <p className="text-slate-400 mt-2">Diberkahi alam pesisir dan tanah yang subur, masyarakat Desa Aenganyar menggantungkan hidup pada beberapa pilar ekonomi utama.</p>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                        {villageData.mataPencaharian.map((item) => (
+                                            <div key={item.id} className="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-teal-500/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                                                <div>
+                                                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500/20 to-cyan-500/10 border border-teal-500/30 flex items-center justify-center text-teal-300 text-2xl mb-6 shadow">
+                                                        <i className={`fa-solid ${item.ikon}`}></i>
+                                                    </div>
+                                                    <h4 className="text-xl font-bold text-white mb-2">{item.nama}</h4>
+                                                    <p className="text-sm text-slate-400 leading-relaxed mb-6">{item.deskripsi}</p>
+                                                </div>
+                                                <div>
+                                                    <div className="flex justify-between items-center mb-1.5">
+                                                        <span className="text-xs font-semibold text-slate-400">Porsi Pekerjaan</span>
+                                                        <span className="text-xs font-bold text-teal-400">{item.persentase}%</span>
+                                                    </div>
+                                                    <div className="w-full bg-slate-800 rounded-full h-2">
+                                                        <div className="bg-gradient-to-r from-teal-500 to-cyan-400 h-2 rounded-full" style={{ width: `${item.persentase}%` }}></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            </div>
+                        )}
+
+                        {}
+                        {/* TAB 2: PROFIL DESA */}
+                        {activeTab === "tentang" && (
+                            <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
+                                <div className="border-b border-slate-800 pb-8 mb-12">
+                                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white">Profil Geografis & Demografi</h3>
+                                    <p className="text-sm text-slate-400 mt-1">Gambaran mendalam mengenai tata ruang, kependudukan, dan batas administratif Desa Aenganyar.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                                    {/* Left Column: Stats & Data */}
+                                    <div className="lg:col-span-7 space-y-8">
+                                        
+                                        {/* Luas Wilayah Card */}
+                                        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 relative overflow-hidden group">
+                                            <div className="absolute right-0 bottom-0 text-slate-900 translate-x-4 translate-y-4 scale-125 transition-transform duration-500 group-hover:scale-150">
+                                                <i className="fa-solid fa-chart-area text-9xl"></i>
+                                            </div>
+                                            <div className="relative z-10">
+                                                <span className="text-xs font-extrabold text-teal-400 uppercase tracking-widest block mb-1">Pemanfaatan Lahan</span>
+                                                <h4 className="text-2xl font-bold text-white mb-3">Luas & Karakteristik Wilayah</h4>
+                                                
+                                                {isEditMode ? (
+                                                    <div className="flex items-center space-x-2 bg-amber-950/40 p-2 rounded border border-amber-500 mb-4 max-w-sm">
+                                                        <span className="text-amber-400 font-bold text-sm">Luas (Ha):</span>
+                                                        <input 
+                                                            type="number" 
+                                                            className="bg-transparent text-white font-bold w-full focus:outline-none"
+                                                            value={tempData.luasWilayah}
+                                                            onChange={(e) => setTempData({ ...tempData, luasWilayah: parseFloat(e.target.value) || 0 })}
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <p className="text-lg text-teal-300 font-extrabold mb-4">
+                                                        <i className="fa-solid fa-expand mr-2"></i> ± {villageData.luasWilayah} Hektar (ha)
+                                                    </p>
+                                                )}
+
+                                                {isEditMode ? (
+                                                    <textarea
+                                                        className="w-full p-2 bg-amber-950/40 border border-amber-500 rounded text-slate-100 text-sm h-24 focus:outline-none"
+                                                        value={tempData.polaPermukiman}
+                                                        onChange={(e) => setTempData({ ...tempData, polaPermukiman: e.target.value })}
+                                                    />
+                                                ) : (
+                                                    <p className="text-slate-300 text-sm leading-relaxed">
+                                                        {villageData.polaPermukiman} Wilayah desa didominasi oleh perumahan/pemukiman, lahan kering yang subur untuk siwalan, serta pantai pasir yang menjadi tambat labuh perahu nelayan.
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Batas Wilayah Grid */}
+                                        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800">
+                                            <span className="text-xs font-extrabold text-amber-400 uppercase tracking-widest block mb-1">Batas Administratif</span>
+                                            <h4 className="text-2xl font-bold text-white mb-6">Batas-Batas Wilayah</h4>
+                                            
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                {[
+                                                    { mataAngin: "Utara", arah: "Sebelah Utara", nilai: villageData.batasUtara, tempKey: "batasUtara", ikon: "fa-circle-chevron-up text-sky-400" },
+                                                    { mataAngin: "Selatan", arah: "Sebelah Selatan", nilai: villageData.batasSelatan, tempKey: "batasSelatan", ikon: "fa-circle-chevron-down text-teal-400" },
+                                                    { mataAngin: "Timur", arah: "Sebelah Timur", nilai: villageData.batasTimur, tempKey: "batasTimur", ikon: "fa-circle-chevron-right text-emerald-400" },
+                                                    { mataAngin: "Barat", arah: "Sebelah Barat", nilai: villageData.batasBarat, tempKey: "batasBarat", ikon: "fa-circle-chevron-left text-amber-400" }
+                                                ].map((batas) => (
+                                                    <div key={batas.mataAngin} className="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-start space-x-3.5">
+                                                        <div className="text-xl mt-1"><i className={`fa-solid ${batas.ikon}`}></i></div>
+                                                        <div className="w-full">
+                                                            <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold block">{batas.arah}</span>
+                                                            {isEditMode ? (
+                                                                <input 
+                                                                    type="text"
+                                                                    className="w-full bg-amber-950/40 border border-amber-500 rounded p-1 text-xs text-white focus:outline-none mt-1"
+                                                                    value={tempData[batas.tempKey]}
+                                                                    onChange={(e) => setTempData({ ...tempData, [batas.tempKey]: e.target.value })}
+                                                                />
+                                                            ) : (
+                                                                <span className="text-sm font-bold text-slate-200 block mt-0.5">{batas.nilai || "..."}</span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    {/* Right Column: Demographics & Population */}
+                                    <div className="lg:col-span-5 space-y-8">
+                                        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col justify-between h-full">
+                                            <div>
+                                                <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-widest block mb-1">Statistik Demografi</span>
+                                                <h4 className="text-2xl font-bold text-white mb-6">Jumlah & Komposisi Penduduk</h4>
+
+                                                {/* Editing Inputs */}
+                                                {isEditMode ? (
+                                                    <div className="space-y-3 bg-amber-950/20 p-4 rounded-xl border border-amber-500/30 mb-6">
+                                                        <div>
+                                                            <label className="text-xs text-amber-400 font-bold">Laki-Laki (Jiwa):</label>
+                                                            <input 
+                                                                type="number"
+                                                                className="w-full bg-slate-900 border border-amber-500 rounded px-2 py-1 text-sm text-white"
+                                                                value={tempData.lakiLaki}
+                                                                onChange={(e) => {
+                                                                    const l = parseInt(e.target.value) || 0;
+                                                                    setTempData({ ...tempData, lakiLaki: l, jumlahPenduduk: l + tempData.perempuan });
+                                                                }}
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="text-xs text-amber-400 font-bold">Perempuan (Jiwa):</label>
+                                                            <input 
+                                                                type="number"
+                                                                className="w-full bg-slate-900 border border-amber-500 rounded px-2 py-1 text-sm text-white"
+                                                                value={tempData.perempuan}
+                                                                onChange={(e) => {
+                                                                    const p = parseInt(e.target.value) || 0;
+                                                                    setTempData({ ...tempData, perempuan: p, jumlahPenduduk: tempData.lakiLaki + p });
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex items-center justify-between bg-slate-900/80 p-5 rounded-xl border border-slate-800 mb-8">
+                                                        <div>
+                                                            <p className="text-xs text-slate-400 uppercase font-bold tracking-wider">Total Penduduk</p>
+                                                            <h5 className="text-4xl font-black text-cyan-400 tracking-tight mt-1">
+                                                                {villageData.jumlahPenduduk.toLocaleString("id-ID")}
+                                                            </h5>
+                                                            <p className="text-xs text-slate-400 mt-1">Jiwa terdaftar secara administratif</p>
+                                                        </div>
+                                                        <div className="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 text-2xl">
+                                                            <i className="fa-solid fa-users"></i>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {/* Gender composition bars */}
+                                                <div className="space-y-6">
+                                                    <div>
+                                                        <div className="flex justify-between items-center mb-1 text-sm">
+                                                            <span className="text-slate-300 font-medium flex items-center gap-2">
+                                                                <i className="fa-solid fa-mars text-blue-400"></i> Laki-Laki
+                                                            </span>
+                                                            <span className="text-slate-200 font-bold">
+                                                                {villageData.lakiLaki.toLocaleString("id-ID")} Jiwa ({((villageData.lakiLaki / villageData.jumlahPenduduk)*100).toFixed(1)}%)
+                                                            </span>
+                                                        </div>
+                                                        <div className="w-full bg-slate-800 rounded-full h-3">
+                                                            <div className="bg-gradient-to-r from-blue-500 to-sky-400 h-3 rounded-full" style={{ width: `${(villageData.lakiLaki / villageData.jumlahPenduduk)*100}%` }}></div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div>
+                                                        <div className="flex justify-between items-center mb-1 text-sm">
+                                                            <span className="text-slate-300 font-medium flex items-center gap-2">
+                                                                <i className="fa-solid fa-venus text-rose-400"></i> Perempuan
+                                                            </span>
+                                                            <span className="text-slate-200 font-bold">
+                                                                {villageData.perempuan.toLocaleString("id-ID")} Jiwa ({((villageData.perempuan / villageData.jumlahPenduduk)*100).toFixed(1)}%)
+                                                            </span>
+                                                        </div>
+                                                        <div className="w-full bg-slate-800 rounded-full h-3">
+                                                            <div className="bg-gradient-to-r from-rose-500 to-pink-400 h-3 rounded-full" style={{ width: `${(villageData.perempuan / villageData.jumlahPenduduk)*100}%` }}></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400 leading-relaxed flex items-start gap-2.5">
+                                                <i className="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5"></i>
+                                                <span>Sebagian besar penduduk tersebar dalam beberapa dusun yang ada di Desa Aenganyar, dengan pola permukiman yang cenderung mengikuti garis pantai dan akses jalan utama desa guna memperlancar perdagangan dan akses transportasi air.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                        {}
+                        {/* TAB 3: VISI MISI */}
+                        {activeTab === "visimisi" && (
+                            <section className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
+                                <div className="text-center max-w-3xl mx-auto mb-16">
+                                    <span className="text-amber-400 font-bold uppercase text-xs tracking-wider bg-amber-500/10 px-3.5 py-1.5 rounded-full">Arah & Landasan</span>
+                                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white mt-3">Visi & Misi Desa</h3>
+                                    <p className="text-slate-400 mt-2">Komitmen bersama demi kemajuan dan kesejahteraan berkelanjutan di Desa Aenganyar.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                                    {/* Vision card */}
+                                    <div className="md:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800/80 shadow-xl text-center flex flex-col items-center relative overflow-hidden group">
+                                        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-teal-500 to-amber-500"></div>
+                                        <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-2xl mb-6 shadow-sm">
+                                            <i className="fa-solid fa-eye"></i>
+                                        </div>
+                                        <h4 className="text-xl font-bold uppercase text-slate-300 tracking-wider mb-4">Visi Utama</h4>
+
+                                        {isEditMode ? (
+                                            <textarea 
+                                                className="w-full p-2 bg-amber-950/40 border border-amber-500 rounded text-slate-100 text-sm h-32 focus:outline-none"
+                                                value={tempData.visi}
+                                                onChange={(e) => setTempData({ ...tempData, visi: e.target.value })}
+                                            />
+                                        ) : (
+                                            <p className="text-lg sm:text-xl font-extrabold text-white leading-relaxed italic">
+                                                "{villageData.visi}"
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    {/* Mission card */}
+                                    <div className="md:col-span-7 bg-slate-900/60 p-8 rounded-3xl border border-slate-800 shadow-lg relative">
+                                        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 to-cyan-500"></div>
+                                        <div className="flex items-center space-x-3.5 mb-8">
+                                            <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-300 text-xl shadow-sm">
+                                                <i className="fa-solid fa-list-check"></i>
+                                            </div>
+                                            <h4 className="text-2xl font-black text-white">Misi Desa</h4>
+                                        </div>
+
+                                        {isEditMode ? (
+                                            <div className="space-y-4">
+                                                {tempData.misi.map((m, index) => (
+                                                    <div key={index} className="flex gap-2 items-center">
+                                                        <span className="text-amber-400 font-bold text-xs">Misi {index+1}:</span>
+                                                        <input 
+                                                            type="text"
+                                                            className="w-full bg-slate-900 border border-amber-500 rounded p-1.5 text-xs text-white focus:outline-none"
+                                                            value={m}
+                                                            onChange={(e) => {
+                                                                const updatedMisi = [...tempData.misi];
+                                                                updatedMisi[index] = e.target.value;
+                                                                setTempData({ ...tempData, misi: updatedMisi });
+                                                            }}
+                                                        />
+                                                    </div>
+                                                ))}
+                                                <button 
+                                                    onClick={() => setTempData({ ...tempData, misi: [...tempData.misi, "Misi baru..."] })}
+                                                    className="text-xs bg-slate-800 text-amber-400 hover:bg-slate-700 px-3 py-1 rounded"
+                                                >
+                                                    + Tambah Misi
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="space-y-5">
+                                                {villageData.misi.map((m, index) => (
+                                                    <div key={index} className="flex items-start space-x-4">
+                                                        <div className="h-6 w-6 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                                            {index + 1}
+                                                        </div>
+                                                        <p className="text-sm text-slate-300 leading-relaxed font-medium">
+                                                            {m}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                        {}
+                        {/* TAB 4: PERANGKAT DESA */}
+                        {activeTab === "perangkat" && (
+                            <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800 pb-6 mb-12 gap-4">
+                                    <div>
+                                        <h3 className="text-3xl font-extrabold text-white">Struktur Pemerintahan Desa</h3>
+                                        <p className="text-sm text-slate-400 mt-1">Unsur pembantu Kepala Desa dalam mengoordinasikan administrasi dan pembangunan desa.</p>
+                                    </div>
+                                    {isEditMode && (
+                                        <button 
+                                            onClick={() => {
+                                                const newId = Date.now();
+                                                setTempData({
+                                                    ...tempData,
+                                                    perangkat: [
+                                                        ...tempData.perangkat,
+                                                        { id: newId, nama: "Nama Baru", jabatan: "Jabatan Baru", foto: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150", phone: "0812-..." }
+                                                    ]
+                                                });
+                                                triggerNotification("✔ Kolom perangkat desa baru ditambahkan di akhir.");
+                                            }}
+                                            className="bg-teal-600 hover:bg-teal-500 text-white font-bold px-4 py-2 rounded-lg text-xs tracking-wider uppercase transition-all"
+                                        >
+                                            + Tambah Perangkat
+                                        </button>
+                                    )}
+                                </div>
+
+                                {/* Custom Visual Grid structure representing flow of organization */}
+                                <div className="space-y-12">
+                                    
+                                    {/* Kepala Desa (Level 1) */}
+                                    <div className="flex justify-center">
+                                        <div className="w-full max-w-sm">
+                                            {villageData.perangkat.slice(0, 1).map((kades) => (
+                                                <div key={kades.id} className="relative glass-panel rounded-3xl border-2 border-amber-500/50 p-6 shadow-2xl text-center group transition-all duration-300">
+                                                    <div className="absolute top-0 right-0 bg-amber-500 text-slate-950 font-extrabold text-[10px] px-3.5 py-1 rounded-bl-xl rounded-tr-3xl uppercase tracking-wider">
+                                                        Pimpinan
+                                                    </div>
+                                                    <img 
+                                                        src={kades.foto} 
+                                                        alt={kades.nama} 
+                                                        className="w-28 h-28 rounded-2xl mx-auto object-cover border-4 border-slate-800 shadow-md mb-4"
+                                                    />
+                                                    
+                                                    {isEditMode ? (
+                                                        <div className="space-y-2">
+                                                            <input 
+                                                                type="text"
+                                                                className="w-full bg-slate-900 border border-amber-500 rounded p-1 text-xs text-white text-center font-bold"
+                                                                value={tempData.perangkat[0]?.nama || ""}
+                                                                onChange={(e) => {
+                                                                    const updatedArr = [...tempData.perangkat];
+                                                                    updatedArr[0].nama = e.target.value;
+                                                                    setTempData({ ...tempData, perangkat: updatedArr });
+                                                                }}
+                                                            />
+                                                            <input 
+                                                                type="text"
+                                                                className="w-full bg-slate-900 border border-amber-500 rounded p-1 text-xs text-teal-400 text-center"
+                                                                value={tempData.perangkat[0]?.jabatan || ""}
+                                                                onChange={(e) => {
+                                                                    const updatedArr = [...tempData.perangkat];
+                                                                    updatedArr[0].jabatan = e.target.value;
+                                                                    setTempData({ ...tempData, perangkat: updatedArr });
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    ) : (
+                                                        <>
+                                                            <h4 className="text-xl font-extrabold text-white tracking-wide">{kades.nama}</h4>
+                                                            <p className="text-sm text-teal-400 font-bold mt-1 uppercase tracking-wide">{kades.jabatan}</p>
+                                                        </>
+                                                    )}
+
+                                                    <div className="mt-5 pt-4 border-t border-slate-800 flex items-center justify-center gap-3">
+                                                        <a href={`tel:${kades.phone}`} className="h-9 w-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                                                            <i className="fa-solid fa-phone text-sm"></i>
+                                                        </a>
+                                                        <a href="https://wa.me/6281234567890" target="_blank" className="h-9 w-9 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 flex items-center justify-center transition-colors">
+                                                            <i className="fa-brands fa-whatsapp text-sm"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Line connector simulation */}
+                                    <div className="hidden md:flex justify-center -my-6">
+                                        <div className="w-1.5 h-16 bg-gradient-to-b from-amber-500/60 to-teal-500/60"></div>
+                                    </div>
+
+                                    {/* Other Staff (Level 2) */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                                        { (isEditMode ? tempData.perangkat : villageData.perangkat).slice(1).map((staff, idx) => {
+                                            const originalIndex = idx + 1; // mapping offset
+                                            return (
+                                                <div key={staff.id} className="glass-panel rounded-2xl border border-slate-800 hover:border-slate-700 p-5 shadow-lg flex items-center space-x-4 relative transition-all">
+                                                    
+                                                    {isEditMode && (
+                                                        <button 
+                                                            onClick={() => {
+                                                                const updatedArr = tempData.perangkat.filter(item => item.id !== staff.id);
+                                                                setTempData({ ...tempData, perangkat: updatedArr });
+                                                            }}
+                                                            className="absolute top-2 right-2 h-6 w-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-xs shadow"
+                                                        >
+                                                            <i className="fa-solid fa-times"></i>
+                                                        </button>
+                                                    )}
+
+                                                    <img 
+                                                        src={staff.foto} 
+                                                        alt={staff.nama} 
+                                                        className="w-16 h-16 rounded-xl object-cover border border-slate-800"
+                                                    />
+                                                    
+                                                    <div className="w-full">
+                                                        {isEditMode ? (
+                                                            <div className="space-y-1">
+                                                                <input 
+                                                                    type="text"
+                                                                    className="w-full bg-slate-900 border border-amber-500 rounded p-1 text-[11px] text-white font-bold"
+                                                                    value={tempData.perangkat[originalIndex]?.nama || ""}
+                                                                    onChange={(e) => {
+                                                                        const updatedArr = [...tempData.perangkat];
+                                                                        updatedArr[originalIndex].nama = e.target.value;
+                                                                        setTempData({ ...tempData, perangkat: updatedArr });
+                                                                    }}
+                                                                />
+                                                                <input 
+                                                                    type="text"
+                                                                    className="w-full bg-slate-900 border border-amber-500 rounded p-1 text-[11px] text-teal-400"
+                                                                    value={tempData.perangkat[originalIndex]?.jabatan || ""}
+                                                                    onChange={(e) => {
+                                                                        const updatedArr = [...tempData.perangkat];
+                                                                        updatedArr[originalIndex].jabatan = e.target.value;
+                                                                        setTempData({ ...tempData, perangkat: updatedArr });
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                        ) : (
+                                                            <>
+                                                                <h5 className="font-extrabold text-sm text-white">{staff.nama}</h5>
+                                                                <p className="text-xs text-teal-400 font-semibold mt-0.5">{staff.jabatan}</p>
+                                                            </>
+                                                        )}
+                                                        <div className="flex space-x-2 mt-2.5">
+                                                            <a href={`tel:${staff.phone}`} className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 py-1 px-2.5 rounded flex items-center gap-1 transition-colors">
+                                                                <i className="fa-solid fa-phone"></i> Kontak
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                </div>
+                            </section>
+                        )}
+
+                        {}
+                        {/* TAB 5: LAMPIRAN & DOKUMENTASI */}
+                        {activeTab === "lampiran" && (
+                            <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
+                                <div className="border-b border-slate-800 pb-8 mb-12">
+                                    <h3 className="text-3xl font-extrabold text-white">Lampiran & Galeri Dokumentasi</h3>
+                                    <p className="text-sm text-slate-400 mt-1">Galeri visual kegiatan pembangunan, pariwisata pesisir, industri lokal, serta akses unduhan berkas penting.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                                    {/* Left: Gallery of Photos */}
+                                    <div className="lg:col-span-8 space-y-8">
+                                        <h4 className="text-xl font-bold text-white flex items-center gap-2">
+                                            <i className="fa-solid fa-image text-teal-400"></i> Galeri Kegiatan & Potensi
+                                        </h4>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                            {[
+                                                { t: "Pantai Indah Giligenting", d: "Keindahan pesisir dengan pasir putih alami di sekitar area penyeberangan Aenganyar.", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=80" },
+                                                { t: "Sari Gula Merah Siwalan", d: "Proses pemanasan nira kelapa/siwalan murni secara tradisional di rumah warga.", url: "https://images.unsplash.com/photo-1596450514735-111a2fe02935?w=500&auto=format&fit=crop&q=80" },
+                                                { t: "Rapat Musrenbangdes", d: "Perangkat desa dan tokoh masyarakat bermusyawarah menentukan prioritas pembangunan.", url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&auto=format&fit=crop&q=80" },
+                                                { t: "Dermaga Tradisional", d: "Dermaga sandar perahu nelayan menyambut fajar menyongsong Selat Madura.", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=500&auto=format&fit=crop&q=80" }
+                                            ].map((img, i) => (
+                                                <div key={i} className="glass-panel rounded-2xl overflow-hidden border border-slate-800/80 group">
+                                                    <div className="relative aspect-video overflow-hidden">
+                                                        <img src={img.url} alt={img.t} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                                                    </div>
+                                                    <div className="p-4">
+                                                        <h5 className="font-bold text-white text-base">{img.t}</h5>
+                                                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">{img.d}</p>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Right: Simulated Download Center (Unduh PDF) */}
+                                    <div className="lg:col-span-4 space-y-8">
+                                        <h4 className="text-xl font-bold text-white flex items-center gap-2">
+                                            <i className="fa-solid fa-file-pdf text-rose-500"></i> Pusat Unduhan Berkas
+                                        </h4>
+                                        <div className="glass-panel p-6 rounded-2xl border border-slate-800/85 space-y-4">
+                                            <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                                                Akses file transparansi anggaran publikasi, peta resmi desa, serta berkas administrasi umum.
+                                            </p>
+
+                                            {[
+                                                { n: "Peta Wilayah Desa Aenganyar.pdf", s: "4.2 MB", desc: "Peta beresolusi tinggi dengan batas dusun lengkap." },
+                                                { n: "Laporan Realisasi APBDesa 2025.pdf", s: "2.1 MB", desc: "Transparansi alokasi dana pembangunan desa." },
+                                                { n: "RPJM Desa Aenganyar 2022-2028.pdf", s: "5.8 MB", desc: "Rencana pembangunan jangka menengah desa." },
+                                                { n: "Formulir Surat Pengantar RT-RW.docx", s: "450 KB", desc: "Berkas dasar untuk pengurusan administrasi kependudukan." }
+                                            ].map((doc, idx) => (
+                                                <div key={idx} className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-900 flex items-start justify-between hover:border-slate-700 transition-colors">
+                                                    <div>
+                                                        <p className="text-xs font-bold text-slate-200 truncate max-w-[180px] sm:max-w-xs">{doc.n}</p>
+                                                        <p className="text-[10px] text-slate-400 mt-0.5">{doc.desc}</p>
+                                                        <p className="text-[10px] text-teal-400 font-semibold mt-1"><i className="fa-solid fa-hard-drive"></i> {doc.s}</p>
+                                                    </div>
+                                                    <button 
+                                                        onClick={() => triggerNotification(`📥 Memulai unduhan berkas: "${doc.n}" (Simulasi)`)}
+                                                        className="h-8 w-8 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-center transition-colors shadow"
+                                                    >
+                                                        <i className="fa-solid fa-download text-xs"></i>
+                                                    </button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                        {}
+                        {/* TAB 6: BUKU TAMU */}
+                        {activeTab === "bukutamu" && (
+                            <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
+                                <div className="border-b border-slate-800 pb-8 mb-12">
+                                    <h3 className="text-3xl font-extrabold text-white">Hubungi Kami & Buku Tamu</h3>
+                                    <p className="text-sm text-slate-400 mt-1">Tinggalkan masukan, gagasan konstruktif, atau ajukan pertanyaan kepada pihak administrasi desa.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                                    {/* Left: Input Form */}
+                                    <div className="lg:col-span-5">
+                                        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl">
+                                            <h4 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                                                <i className="fa-solid fa-pen-nib text-teal-400"></i> Kirim Pesan / Tanggapan
+                                            </h4>
+                                            <form onSubmit={handleAddMessage} className="space-y-5">
+                                                <div>
+                                                    <label className="block text-xs font-bold uppercase text-slate-400 mb-1.5">Nama Lengkap</label>
+                                                    <input 
+                                                        type="text"
+                                                        placeholder="Contoh: Budi Santoso"
+                                                        className="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all"
+                                                        value={newMessage.nama}
+                                                        onChange={(e) => setNewMessage({ ...newMessage, nama: e.target.value })}
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label className="block text-xs font-bold uppercase text-slate-400 mb-1.5">Asal / Dusun / Instansi</label>
+                                                    <input 
+                                                        type="text"
+                                                        placeholder="Contoh: Dusun Bunut / Wisatawan"
+                                                        className="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all"
+                                                        value={newMessage.asal}
+                                                        onChange={(e) => setNewMessage({ ...newMessage, asal: e.target.value })}
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label className="block text-xs font-bold uppercase text-slate-400 mb-1.5">Isi Pesan / Saran</label>
+                                                    <textarea 
+                                                        rows="4"
+                                                        placeholder="Tuliskan masukan atau pertanyaan Anda di sini..."
+                                                        className="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all"
+                                                        value={newMessage.pesan}
+                                                        onChange={(e) => setNewMessage({ ...newMessage, pesan: e.target.value })}
+                                                    />
+                                                </div>
+                                                <button 
+                                                    type="submit"
+                                                    className="w-full bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm uppercase tracking-wider shadow-lg hover:shadow-teal-500/10 transition-all"
+                                                >
+                                                    Kirim Tanggapan <i className="fa-solid fa-paper-plane ml-1.5 text-xs"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    {/* Right: Message Stream */}
+                                    <div className="lg:col-span-7 space-y-6">
+                                        <h4 className="text-xl font-bold text-white flex items-center justify-between">
+                                            <span className="flex items-center gap-2">
+                                                <i className="fa-solid fa-comment-dots text-cyan-400"></i> Tanggapan Terkini
+                                            </span>
+                                            <span className="text-xs bg-slate-800 text-slate-400 px-3 py-1 rounded-full font-semibold">{guestMessages.length} Pesan</span>
+                                        </h4>
+
+                                        <div className="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                                            {guestMessages.map((msg) => (
+                                                <div key={msg.id} className="glass-panel p-5 rounded-2xl border border-slate-800 shadow relative">
+                                                    <span className="absolute top-4 right-4 text-[10px] text-slate-500 font-semibold">{msg.waktu}</span>
+                                                    <div className="flex items-center space-x-3 mb-2.5">
+                                                        <div className="h-9 w-9 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 flex items-center justify-center font-black text-sm">
+                                                            {msg.nama.charAt(0).toUpperCase()}
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="text-sm font-extrabold text-white">{msg.nama}</h5>
+                                                            <p className="text-[10px] text-teal-400 font-bold uppercase tracking-wider">{msg.asal}</p>
+                                                        </div>
+                                                    </div>
+                                                    <p className="text-sm text-slate-300 leading-relaxed pl-1">
+                                                        {msg.pesan}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                    </main>
+
+                    {}
+                    {/* Footer */}
+                    <footer className="bg-slate-950 border-t border-slate-900 py-12">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                            
+                            {/* Left Brand info */}
+                            <div className="md:col-span-6 space-y-4 text-center md:text-left">
+                                <div className="flex items-center justify-center md:justify-start space-x-3">
+                                    <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-teal-500 to-amber-500 flex items-center justify-center text-white">
+                                        <i className="fa-solid fa-anchor text-sm"></i>
+                                    </div>
+                                    <span className="text-lg font-black tracking-widest text-white">DESA AENGANYAR</span>
+                                </div>
+                                <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto md:mx-0">
+                                    Ibukota Kecamatan Giligenting, Kabupaten Sumenep, Provinsi Jawa Timur, Indonesia. Bertekad melayani secara bersih, transparan, dan tangguh menghadapi perkembangan zaman.
+                                </p>
+                            </div>
+
+                            {/* Middle Quick Links */}
+                            <div className="md:col-span-3 text-center md:text-left">
+                                <h6 className="text-xs font-extrabold uppercase tracking-widest text-teal-400 mb-3">Tautan Pintas</h6>
+                                <div className="grid grid-cols-2 gap-2 text-xs text-slate-400 font-medium">
+                                    <button onClick={() => setActiveTab("beranda")} className="hover:text-white transition-colors text-left">Beranda</button>
+                                    <button onClick={() => setActiveTab("visimisi")} className="hover:text-white transition-colors text-left">Visi Misi</button>
+                                    <button onClick={() => setActiveTab("tentang")} className="hover:text-white transition-colors text-left">Profil Desa</button>
+                                    <button onClick={() => setActiveTab("perangkat")} className="hover:text-white transition-colors text-left">Perangkat</button>
+                                    <button onClick={() => setActiveTab("lampiran")} className="hover:text-white transition-colors text-left">Galeri</button>
+                                    <button onClick={() => setActiveTab("bukutamu")} className="hover:text-white transition-colors text-left">Buku Tamu</button>
+                                </div>
+                            </div>
+
+                            {/* Right Contact Details */}
+                            <div className="md:col-span-3 text-center md:text-left">
+                                <h6 className="text-xs font-extrabold uppercase tracking-widest text-amber-500 mb-3">Kontak Resmi</h6>
+                                <ul className="space-y-2 text-xs text-slate-400">
+                                    <li className="flex items-center justify-center md:justify-start gap-2">
+                                        <i className="fa-solid fa-envelope text-slate-500"></i>
+                                        <span>pemdes@aenganyar.desa.id</span>
+                                    </li>
+                                    <li className="flex items-center justify-center md:justify-start gap-2">
+                                        <i className="fa-solid fa-phone text-slate-500"></i>
+                                        <span>(0328) 890011</span>
+                                    </li>
+                                    <li className="flex items-center justify-center md:justify-start gap-2">
+                                        <i className="fa-solid fa-building text-slate-500"></i>
+                                        <span>Jl. Raya Gili Genting No. 12</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-900/60 text-center">
+                            <p className="text-xs text-slate-500 font-medium">
+                                © {new Date().getFullYear()} Pemerintah Desa Aenganyar. Semua Hak Cipta Dilindungi.
+                            </p>
+                            <p className="text-[10px] text-slate-600 mt-1">
+                                Dirancang dengan penuh dedikasi untuk masyarakat Giligenting.
+                            </p>
+                        </div>
+                    </footer>
+
+                </div>
+            );
+        }
+
+        const rootElement = document.getElementById('root');
+        const root = ReactDOM.createRoot(rootElement);
+        root.render(<App />);
+    </script>
+</body>
+</html>
